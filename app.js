@@ -7,10 +7,10 @@ const CARD_CONFIG = {
   passcodeHint: "Hint: Your special day in DDMM format (e.g. 0509 for Sept 5) ✨",
   balloonWords: ['Wishing', 'you', 'an epic', 'year!'],
   moments: [
-    { caption: 'Cheers to your day!', photo: 'assets/moment-1.jpg' },
-    { caption: 'Good vibes & great talks', photo: 'assets/moment-2.jpg' },
-    { caption: 'Always up for an adventure', photo: 'assets/moment-3.jpg' },
-    { caption: "Here's to a bright year ahead!", photo: 'assets/moment-4.jpg' }
+    { caption: 'Cheers to your day!', photo: 'moment-1.jpg' },
+    { caption: 'Good vibes & great talks', photo: 'moment-2.jpg' },
+    { caption: 'Always up for an adventure', photo: 'moment-3.jpg' },
+    { caption: "Here's to a bright year ahead!", photo: 'moment-4.jpg' }
   ],
   letter:
     "Dear Kaviarasan M,\n\n" +
