@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Kaviarasan M ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Warm sunset-cream & golden bokeh atmosphere -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    <div id="ambient-sparks" class="ambient-sparks"></div>
+  </div>
+
+  <!-- Fullscreen confetti & sparkle canvas -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal top bar (progress bar + sound toggle only — no Customize button) -->
+  <header class="top-bar">
+    <div id="progress-track" class="progress-track hidden" aria-hidden="true">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <button id="btn-sound" class="sound-btn" title="Toggle sound" aria-label="Toggle sound">
+      <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- SCREEN 1: SECRET PASSCODE GATE -->
+    <section id="screen-lock" class="screen active" aria-label="Enter passcode">
+      <div class="glass-card lock-card">
+        <div class="lock-emblem" aria-hidden="true">
+          <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="48" cy="48" r="44" fill="url(#emblemBg)" />
+            <path d="M34 45V35C34 27.268 40.268 21 48 21C55.732 21 62 27.268 62 35V45" stroke="#1E2942" stroke-width="5.5" stroke-linecap="round" />
+            <rect x="24" y="42" width="48" height="34" rx="11" fill="url(#lockGold)" stroke="#1E2942" stroke-width="3.2" />
+            <path d="M48 52L50.4 56.9L55.8 57.6L51.9 61.3L52.8 66.6L48 64L43.2 66.6L44.1 61.3L40.2 57.6L45.6 56.9L48 52Z" fill="#1E2942" />
+            <defs>
+              <radialGradient id="emblemBg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(36 28) rotate(52) scale(64)">
+                <stop stop-color="#FFF7E3" />
+                <stop offset="1" stop-color="#FDE1C3" />
+              </radialGradient>
+              <linearGradient id="lockGold" x1="24" y1="42" x2="72" y2="76" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFD07B" />
+                <stop offset="1" stop-color="#F0984B" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="eyebrow">A LITTLE SURPRISE FOR</p>
+        <h1 class="lock-title">Kaviarasan M</h1>
+        <p id="lock-hint" class="lock-sub">Enter the 4-digit passcode to unlock</p>
+
+        <div id="pin-display" class="pin-display" aria-live="polite">
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+        </div>
+
+        <div class="keypad" role="group" aria-label="Passcode keypad">
+          <button class="key" data-key="1">1</button>
+          <button class="key" data-key="2">2</button>
+          <button class="key" data-key="3">3</button>
+          <button class="key" data-key="4">4</button>
+          <button class="key" data-key="5">5</button>
+          <button class="key" data-key="6">6</button>
+          <button class="key" data-key="7">7</button>
+          <button class="key" data-key="8">8</button>
+          <button class="key" data-key="9">9</button>
+          <button class="key key-ghost" disabled aria-hidden="true"></button>
+          <button class="key" data-key="0">0</button>
+          <button class="key key-del" data-key="del" aria-label="Backspace">⌫</button>
+        </div>
+
+        <button id="btn-hint-toggle" class="hint-link">Need a hint?</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: WELCOME GREETING -->
+    <section id="screen-greet" class="screen" aria-label="Birthday welcome">
+      <div class="center-col">
+        <span class="date-pill">21 · DEC · CELEBRATION MODE</span>
+        <h1 class="display-title">
+          Happy Birthday,<br />
+          <span class="accent-word">Kaviarasan M</span>
+        </h1>
+        <div class="sticker-medal">
+          <img src="assets/birthday-bears.png" alt="Cute bear and panda celebrating with a birthday cake" />
+        </div>
+        <p class="lead-copy">Ready to open your birthday surprise?</p>
+        <div class="choice-row">
+          <button id="btn-yes" class="btn btn-primary">Let's Go! ✨</button>
+          <button id="btn-no" class="btn btn-ghost">Maybe later</button>
+        </div>
+        <p id="no-tease" class="tease-copy" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: POP 4 BALLOONS / WISHES REVEAL -->
+    <section id="screen-balloons" class="screen" aria-label="Pop all 4 balloons">
+      <div class="center-col">
+        <span class="eyebrow">STEP 01 · UNLOCK THE PHRASE</span>
+        <h2 class="section-heading">Pop All 4 Balloons</h2>
+        <p class="section-sub">Tap each one to reveal a birthday note</p>
+        <div id="balloon-grid" class="balloon-grid"></div>
+        <button id="btn-balloons-next" class="btn btn-primary hidden fade-in-up">Next Surprise →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: BLOW THE CANDLE -->
+    <section id="screen-candle" class="screen" aria-label="Blow out the birthday candle">
+      <div class="center-col">
+        <span class="eyebrow">STEP 02 · MAKE A WISH</span>
+        <h2 class="section-heading">Blow the Candle, Kaviarasan</h2>
+
+        <div class="cake-stage" id="cake-stage" role="button" tabindex="0" aria-label="Click or blow into mic to extinguish candle">
+          <div class="candle-wrap">
+            <div class="smoke-group" id="smoke-group" aria-hidden="true">
+              <span class="smoke s1"></span>
+              <span class="smoke s2"></span>
+              <span class="smoke s3"></span>
+            </div>
+            <div class="flame-wrap" id="flame-wrap">
+              <div class="flame-halo"></div>
+              <div class="flame-outer"></div>
+              <div class="flame-inner"></div>
+            </div>
+            <div class="wick"></div>
+            <div class="candle-body">
+              <div class="candle-stripe"></div>
+            </div>
+          </div>
+          <div class="cake-body">
+            <div class="cake-icing-top">
+              <span class="sprinkle sp1"></span>
+              <span class="sprinkle sp2"></span>
+              <span class="sprinkle sp3"></span>
+              <span class="sprinkle sp4"></span>
+              <span class="sprinkle sp5"></span>
+            </div>
+            <div class="cake-drips">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cake-sponge"></div>
+            <div class="cake-plate"></div>
+            <div class="cake-shadow"></div>
+          </div>
+        </div>
+
+        <div id="blow-controls" class="blow-controls">
+          <button id="btn-mic" class="btn-mic">
+            <span class="mic-dot"></span>
+            <span id="mic-label">Blow into the mic</span>
+          </button>
+          <div id="mic-meter-wrap" class="mic-meter-wrap hidden" aria-hidden="true">
+            <div id="mic-meter" class="mic-meter"></div>
+          </div>
+          <button id="btn-tap-blow" class="hint-link">or tap the cake to blow it out 💨</button>
+        </div>
+
+        <div id="wish-reveal" class="wish-reveal hidden">
+          <p class="wish-text">Wish locked in! ✨</p>
+          <button id="btn-candle-next" class="btn btn-primary">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: 3 WISHES FOR YOUR YEAR (ORIGINAL REPLACEMENT FOR ROSE BOUQUET) -->
+    <section id="screen-wishes" class="screen" aria-label="Three wishes for your year">
+      <div class="center-col">
+        <span class="eyebrow">STEP 03 · TAP TO FLIP</span>
+        <h2 class="section-heading">3 Wishes For Your Year</h2>
+        <p class="section-sub">Flip each card to unwrap what I'm wishing for you</p>
+
+        <div id="wish-cards-grid" class="wish-cards-grid">
+          <button class="flip-card" type="button" aria-label="Flip card for Big Wins">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-num">01</span>
+                <span class="flip-icon">🚀</span>
+                <span class="flip-label">Tap to reveal</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="flip-back-title">Big Wins</span>
+                <p>May every goal you chase this year turn into something you're proud of.</p>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button" aria-label="Flip card for Epic Moments">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-num">02</span>
+                <span class="flip-icon">⚡</span>
+                <span class="flip-label">Tap to reveal</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="flip-back-title">Epic Moments</span>
+                <p>Here's to unplanned trips, great food, and stories we'll laugh about for years.</p>
+              </div>
+            </div>
+          </button>
+
+          <button class="flip-card" type="button" aria-label="Flip card for Peace and Joy">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-num">03</span>
+                <span class="flip-icon">☀️</span>
+                <span class="flip-label">Tap to reveal</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="flip-back-title">Good Energy</span>
+                <p>Good health, calm mornings, loyal people around you, and zero stress.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <button id="btn-wishes-next" class="btn btn-primary hidden fade-in-up">Continue →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: SWIPEABLE POLAROID MOMENTS -->
+    <section id="screen-moments" class="screen" aria-label="Good vibes gallery">
+      <div class="center-col">
+        <span class="eyebrow">STEP 04 · SWIPE OR TAP</span>
+        <h2 class="section-heading">Good Vibes Only</h2>
+        <p class="section-sub">A few frames for your next chapter</p>
+
+        <div class="deck-wrap">
+          <div id="card-deck" class="card-deck"></div>
+        </div>
+
+        <div class="deck-controls">
+          <button id="btn-prev-card" class="nav-dot-btn" aria-label="Previous card">‹</button>
+          <div id="deck-dots" class="deck-dots"></div>
+          <button id="btn-next-card" class="nav-dot-btn" aria-label="Next card">›</button>
+        </div>
+
+        <button id="btn-moments-next" class="btn btn-primary">Read My Note →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: BIRTHDAY NOTE (TYPEWRITER) -->
+    <section id="screen-letter" class="screen" aria-label="Birthday note">
+      <div class="center-col">
+        <span class="eyebrow">STEP 05 · A QUICK NOTE</span>
+        <h2 class="section-heading">From One Friend to Another</h2>
+
+        <div id="letter-card" class="letter-card" title="Tap to reveal full message">
+          <div class="letter-watermark" aria-hidden="true">
+            <img src="assets/kaviarasan.jpg" alt="" />
+          </div>
+          <div class="wax-seal" aria-hidden="true">★</div>
+          <div class="letter-scroll">
+            <div id="letter-text" class="letter-text"></div>
+            <span id="letter-cursor" class="type-cursor">|</span>
+          </div>
+          <img src="assets/letter-bears.png" alt="" class="letter-bears" aria-hidden="true" />
+        </div>
+
+        <p id="letter-skip-hint" class="section-sub tiny-note">Tap the note to reveal all</p>
+        <button id="btn-letter-next" class="btn btn-primary hidden fade-in-up">One Last Thing →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: WRAPPED GIFT BOX -->
+    <section id="screen-gift" class="screen" aria-label="Open your final gift">
+      <div class="center-col">
+        <span class="eyebrow">FINAL STEP</span>
+        <h2 class="section-heading">One Last Thing...</h2>
+        <p class="section-sub">Go ahead — tap the box</p>
+
+        <button id="gift-box" class="gift-box" aria-label="Open the birthday gift">
+          <span class="gift-badge">1</span>
+          <svg class="gift-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="90" cy="158" rx="58" ry="10" fill="rgba(30, 41, 66, 0.14)" />
+            <g class="gift-base">
+              <rect x="38" y="86" width="104" height="68" rx="10" fill="#FFF7EB" stroke="#1E2942" stroke-width="3.2" />
+              <rect x="81" y="86" width="18" height="68" fill="#E66E51" stroke="#1E2942" stroke-width="2.6" />
+              <path d="M38 120 H81 M99 120 H142" stroke="rgba(30,41,66,0.12)" stroke-width="2" />
+            </g>
+            <g class="gift-lid">
+              <path d="M90 62 C70 30, 40 42, 58 64 C66 72, 80 69, 90 65 Z" fill="#F2B157" stroke="#1E2942" stroke-width="3" stroke-linejoin="round" />
+              <path d="M90 62 C110 30, 140 42, 122 64 C114 72, 100 69, 90 65 Z" fill="#F2B157" stroke="#1E2942" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="90" cy="64" r="8" fill="#E66E51" stroke="#1E2942" stroke-width="3" />
+              <rect x="31" y="66" width="118" height="24" rx="8" fill="#FFFDF8" stroke="#1E2942" stroke-width="3.2" />
+              <rect x="81" y="66" width="18" height="24" fill="#E66E51" stroke="#1E2942" stroke-width="2.6" />
+            </g>
+            <path class="gift-sparkle" d="M26 52 L29 44 L32 52 L40 55 L32 58 L29 66 L26 58 L18 55 Z" fill="#F2B157" />
+            <path class="gift-sparkle sp2" d="M150 40 L152 34 L154 40 L160 42 L154 44 L152 50 L150 44 L144 42 Z" fill="#63A59E" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 9: CELEBRATION FINALE -->
+    <section id="screen-finale" class="screen" aria-label="Birthday celebration finale">
+      <div class="center-col">
+        <div class="finale-card">
+          <div class="wax-seal" aria-hidden="true">★</div>
+          <img src="assets/finale-characters.jpg" alt="Cute bunny with birthday cake and bear with gift" class="finale-img" />
+        </div>
+
+        <h2 class="finale-heading">Happy Birthday, Kaviarasan M! 🎉</h2>
+        <p class="finale-badge">May this next chapter be your best one yet ✨</p>
+        <p class="finale-sub">Here's to big smiles, good company, and an unforgettable year ahead.</p>
+
+        <button id="btn-replay" class="btn-replay">↻ Watch Again</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
